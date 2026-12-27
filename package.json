@@ -3,23 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@fontsource/merriweather": "^5.2.9",
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^13.5.0",
-    "@types/jest": "^27.5.2",
-    "@types/react": "^19.1.8",
-    "@types/react-dom": "^19.1.6",
     "@vercel/analytics": "^1.5.0",
-    "emailjs": "^4.0.3",
-    "leaflet": "^1.9.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-icons": "^5.5.0",
-    "react-leaflet": "^5.0.0",
-    "web-vitals": "^2.1.4"
+    "react-icons": "^5.5.0"
   },
   "scripts": {
     "start": "vite",
@@ -39,7 +26,6 @@
     ]
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.20",
     "@types/node": "^22.20.8",
     "@vitejs/plugin-react": "^6.4.0",
     "autoprefixer": "^10.4.21",
@@ -48,6 +34,10 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.9.3",
     "vite": "^8.4.6",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6"
   }
 }
