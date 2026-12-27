@@ -1,12 +1,11 @@
-// components/Footer.tsx
-import React from 'react';
+import { FiInstagram, FiFacebook } from 'react-icons/fi'
 
-const Footer: React.FC = () => (
-  <footer className="bg-custom-silver py-6 border-t border-white/20">
-    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-12 text-center text-navy text-xs sm:text-sm">
-      © {new Date().getFullYear()} <span className="font-serif">Anthony's Decorating</span>. All rights reserved.
+export default function Footer() {
+  return <footer>
+    <div className="wrap bar">
+      <span>© {new Date().getFullYear()} Anthony’s Decorating</span>
+      <a href="https://www.instagram.com/anthonysdecorating/"><FiInstagram/>Instagram</a>
+      <a href="https://www.facebook.com/AnthonysDecoratingltd"><FiFacebook/>Facebook</a>
     </div>
   </footer>
-);
-
-export default Footer;
+}

@@ -1,21 +1,17 @@
-// components/Hero.tsx
-import React from 'react';
+import { FiArrowDownRight, FiMapPin, FiPhone } from 'react-icons/fi'
+import { call, phone } from '../contact'
 
-const Hero: React.FC = () => (
-  <section
-    id="hero"
-    className="relative bg-hero-pattern bg-cover bg-center text-center pt-24 sm:pt-32 pb-20 sm:pb-28"
-    role="banner"
-  >
-    {/* Overlay for better text contrast */}
-    <div className="absolute inset-0 bg-black/40"></div>
-
-    <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12">
-      <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg">
-        Transform Your Space with Anthony's Decorating
-      </h1>
+export default function Hero() {
+  return <section className="hero wrap">
+    <div>
+      <p className="label"><FiMapPin/> High Wycombe to Reading</p>
+      <h1>Local, Reliable Painting &amp; Decorating Services</h1>
+      <p className="intro">Hi, I’m Anthony, an independent painter and decorator. I paint walls, ceilings and woodwork, from a single door to a whole room.</p>
+      <div className="actions">
+        <a className="button" href="#contact">Get a quote <FiArrowDownRight/></a>
+        <a className="phone" href={call}><FiPhone/>{phone}</a>
+      </div>
     </div>
+    <img className="portrait" src="/thumbnails/spray-painting.jpg" alt="Spray painting a white interior door with the handle masked and the floor covered" width="574" height="1022"/>
   </section>
-);
-
-export default Hero;
+}

@@ -1,61 +1,18 @@
-// components/Contact.tsx
-import React from 'react';
-import { FaPhoneAlt, FaEnvelope, FaInstagram, FaFacebook } from 'react-icons/fa';
+import { FiMail, FiPhone } from 'react-icons/fi'
+import { phone, call, email, quote } from '../contact'
 
-const Contact: React.FC = () => {
-  return (
-      <div className="max-w-2xl mx-auto bg-custom-blue backdrop-blur-md rounded-xl p-8">
-        <h2 className="text-white text-3xl sm:text-4xl font-serif font-bold mb-6 text-center drop-shadow-md">
-          Let’s Connect
-        </h2>
-        <p className="text-white mb-8 text-center text-base sm:text-lg text-offwhite/90">
-          Ready to transform your space? Reach out and let’s make it happen.
-        </p>
-
-        <ul className="space-y-6 text-base sm:text-lg">
-          <li className="flex items-center gap-4">
-            {FaPhoneAlt({ className: 'text-gold text-xl' })}
-            <a
-              href="tel:5551234567"
-              className="text-white hover:text-copper transition font-medium"
-            >
-              07545 704 060
-            </a>
-          </li>
-          <li className="flex items-center gap-4">
-            {FaEnvelope({ className: 'text-gold text-xl' })}
-            <a
-              href="mailto:anthony@anthonysdecorating.co.uk"
-              className="text-white hover:text-copper transition font-medium"
-            >
-              anthony@anthonysdecorating.co.uk
-            </a>
-          </li>
-          <li className="flex items-center gap-4">
-            {FaInstagram({ className: 'text-gold text-xl' })}
-            <a
-              href="https://www.instagram.com/anthonysdecorating?utm_source=ig_web_button_share_sheet&igsh=b21qY3N3ZHN4eTgy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:text-copper transition font-medium"
-            >
-              anthonysdecorating
-            </a>
-          </li>
-                    <li className="flex items-center gap-4">
-            {FaFacebook({ className: 'text-gold text-xl' })}
-            <a
-              href="https://www.facebook.com/AnthonysDecoratingltd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:text-copper transition font-medium"
-            >
-              Anthonys Decorating Limited 
-            </a>
-          </li>
-        </ul>
+export default function Contact() {
+  return <section id="contact">
+    <div className="wrap pair">
+      <div>
+        <h2>Ask Anthony for a quote</h2>
+        <p>Call me or send an email with your postcode, what you’d like painted and when you’d like the work done. A couple of photos can help me see what’s involved.</p>
       </div>
-  );
-};
-
-export default Contact;
+      <div className="details">
+        <a className="button" href={call}><FiPhone/>Call {phone}</a>
+        <a className="button outline" href={quote}><FiMail/>Email Anthony</a>
+        <a className="email" href={`mailto:${email}`}>{email}</a>
+      </div>
+    </div>
+  </section>
+}

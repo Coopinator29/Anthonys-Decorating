@@ -1,27 +1,34 @@
-import React from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import ServiceAreaMap from './components/ServiceAreaMap'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from '@vercel/analytics/react'
+import { FiLayers, FiGrid, FiFeather } from 'react-icons/fi'
 
-const App: React.FC = () => {
+function App() {
   return (
-    <div className="bg-custom-blue text-offwhite min-h-screen flex flex-col">
+    <div id="top">
       <Analytics />
+      <a className="skip" href="#main">Skip to content</a>
       <Header />
-      <main className="flex-grow">
+      <main id="main">
         <Hero />
-        <section id="service-area" className="container mx-auto py-2 mt-4">
-          <ServiceAreaMap />
+        <section id="services" aria-label="Decorating services">
+          <div className="wrap services">
+            <article><FiLayers/><h2>Walls &amp; ceilings</h2><p>Refresh a room, change the colour or bring a tired ceiling back to white.</p></article>
+            <article><FiGrid/><h2>Doors &amp; woodwork</h2><p>Give doors, frames and skirting boards a fresh coat to match the room.</p></article>
+            <article><FiFeather/><h2>Spray painting</h2><p>Ask whether a smooth sprayed finish would suit your doors or trim.</p></article>
+          </div>
         </section>
-
-        <section id="contact" className="container mx-auto py-16">
-          <Contact />
+        <section id="service-area" className="wrap pair">
+          <h2>Areas I cover</h2>
+          <div>
+            <p>I work in and around High Wycombe, Reading and the towns in between.</p>
+            <p>In Windsor, Eton or a little further away? <a href="#contact">Send me your postcode</a> and I’ll check whether I can get to you.</p>
+          </div>
         </section>
+        <Contact />
       </main>
-
       <Footer />
     </div>
   )
