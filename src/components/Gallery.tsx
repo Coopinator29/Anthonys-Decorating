@@ -9,32 +9,17 @@ const photos = [
   [1906,'White kitchen with a yellow splashback'],
   [1727,'Breakfast bar against a grey feature wall'],
   [5700,'Bedroom masked for spraying with ceiling repairs visible'],
-  [5701,'Protected bedroom walls and patched ceiling'],
-  [5643,'Covered bed beside natural wood wardrobes'],
-  [5644,'Recessed ceiling lights above the protected bed'],
   [5645,'Bedroom with timber cupboard doors before painting'],
-  [5745,'Finished bedroom with pale wardrobes and dark panelling'],
-  [5746,'Painted wardrobes opposite the panelled wall'],
   [5747,'White wardrobe doors beneath recessed lights'],
-  [5749,'Charcoal wall panels beside the bed'],
-  [5750,'Bedroom looking towards the window and white cabinets'],
-  [1907,'White cabinets and tiled kitchen floor'],
-  [1661,'Open kitchen with a steel fridge and pale walls'],
   [1662,'Light walls around a kitchen extractor hood'],
   [1663,'Kitchen window above a dark worktop'],
-  [1711,'Charcoal kitchen walls framing a white window'],
   [1712,'Dark grey paint around the cooker hood and doorway'],
-  [1713,'White kitchen cabinets against grey walls'],
-  [1714,'Painted kitchen wall with a white radiator'],
   [1725,'Finished kitchen with a breakfast bar and black stools'],
-  [1726,'Kitchen and dining area with grey walls'],
-  [1728,'Grey dining wall with zebra artwork'],
   [1729,'White vaulted ceiling and timber double doors'],
   [1664,'Narrow hallway with contrasting wall finishes'],
   [1710,'Charcoal hallway with a white radiator'],
   [1665,'Cloakroom with light walls and white fittings'],
   [1708,'Cloakroom with dark walls and a white basin'],
-  [1709,'Grey cloakroom viewed through the doorway']
 ] as const
 const count = photos.length
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -73,9 +58,10 @@ export default function Gallery() {
     return () => clearInterval(timer)
   }, [active, paused, hover, selected, idle])
 
-  return <section id="gallery" className="wrap gallery" aria-label="Recent work"
+  return <section id="interiors" className="wrap gallery" aria-labelledby="interiors-title"
     onPointerDown={() => reset(Date.now())}>
-    <h2>Recent work</h2>
+    <div className="label mb-3">Windsor</div>
+    <h2 id="interiors-title">Kitchen &amp; bedroom makeover</h2>
     <div className="rail" ref={rail}
       onPointerEnter={e => e.pointerType === 'mouse' && setHover(true)}
       onPointerLeave={() => setHover(false)}

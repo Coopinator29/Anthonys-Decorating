@@ -25,3 +25,4 @@
   .filters button { font-size:13px; padding:8px 11px }
   .room-heading span { font-size:12px }
 }
+.room-heading span { white-space:nowrap; margin-left:12px }

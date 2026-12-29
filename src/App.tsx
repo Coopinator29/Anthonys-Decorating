@@ -23,9 +23,11 @@ function App() {
             <article><FiFeather/><h2>Spray painting</h2><p>Commercial spraying and construction spraying are available alongside spray painting for doors and trim.</p></article>
           </div>
         </section>
-        <Gallery />
-        <Rooms />
-        <Kitchen />
+        <div id="gallery">
+          <Kitchen />
+          <Gallery />
+          <Rooms />
+        </div>
         <section id="service-area" className="wrap pair">
           <h2>Areas I cover</h2>
           <div>

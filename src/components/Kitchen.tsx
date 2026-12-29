@@ -15,7 +15,8 @@ export default function Kitchen() {
   const [selected, select] = useState<number | null>(null)
 
   return <section id="chesham-bois" className="wrap gallery rooms" aria-labelledby="kitchen-title">
-    <h2 id="kitchen-title" className="mb-6">Kitchen in Chesham Bois</h2>
+    <div className="label mb-3">Chesham Bois</div>
+    <h2 id="kitchen-title" className="mb-6">Kitchen redecoration</h2>
     <div className="tiles">
       {photos.map(([src, alt], i) =>
         <button key={src} aria-label={`Enlarge ${alt}`} onClick={() => { select(i); viewer.current?.showModal() }}>

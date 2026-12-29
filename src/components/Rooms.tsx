@@ -12,22 +12,14 @@ const shots = [
   [4963,3,'White bedroom walls and black ceiling beams'],
   [4955,5,'Entrance hall with dark beams and a painted staircase'],
   [4944,1,'Furniture and floors covered in the beamed sitting room'],
-  [4945,1,'Sitting room prepared for painting around the fireplace'],
-  [6274,2,'Kitchen windows and protected worktops'],
-  [6277,2,'Covered kitchen furniture and ceiling spotlights'],
   [6278,2,'Kitchen island protected beneath pendant lights'],
-  [6303,2,'Finished kitchen with grey cabinetry and a seating area'],
-  [6304,2,'Island worktop and painted kitchen cabinets'],
   [6305,2,'Daylight across the kitchen walls and island'],
   [4956,3,'Protected bed beneath the dormer window'],
   [4957,3,'Bedroom doorway and white sloping ceiling'],
-  [4958,3,'Bedroom cupboards and painted door frame'],
-  [4959,3,'Panelled doors beneath the eaves'],
   [4962,3,'Bed beneath exposed dark beams'],
   [7028,3,'White cupboard door in the light from a roof window'],
   [7029,3,'Finished fitted cupboards beside a skylight'],
   [4960,4,'Grey bathroom walls between white windows'],
-  [4961,4,'Roll-top bath under a sloped ceiling'],
   [4951,5,'Hallway steps with pale walls and white trim']
 ] as const
 
@@ -41,8 +33,9 @@ export default function Rooms() {
   const compact = !room && !expanded
 
   return <section className="wrap gallery rooms" id="rooms" ref={section} aria-labelledby="rooms-title">
+    <div className="label mb-3">Stokenchurch</div>
     <div className="room-heading">
-      <h2 id="rooms-title">Room by room</h2>
+      <h2 id="rooms-title">Cottage redecoration</h2>
       <span aria-live="polite">{list.length} photos</span>
     </div>
     <div className="filters" role="group" aria-label="Filter by room">
