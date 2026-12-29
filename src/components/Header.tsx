@@ -7,6 +7,7 @@ export default function Header() {
       <a className="brand" href="#top"><img src="/anthonys.png" alt="Anthonys Decorating" width="735" height="251"/></a>
       <nav aria-label="Main">
         <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
         <a href="#service-area">Areas covered</a>
         <a href="#contact">Contact</a>
       </nav>

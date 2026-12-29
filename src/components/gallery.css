@@ -1,0 +1,34 @@
+.gallery { padding:clamp(36px,6vw,76px) 0 32px; border-bottom:1px solid #241d5825 }
+.rail { display:flex; overflow-x:auto; gap:18px; scroll-snap-type:x mandatory; scrollbar-width:none; margin:26px 0 18px; overscroll-behavior-x:contain }
+.rail::-webkit-scrollbar { display:none }
+.rail button { flex:0 0 calc((100% - 36px)/3); position:relative; aspect-ratio:4/3; scroll-snap-align:start; overflow:hidden; border-radius:14px; background:#eee; cursor:zoom-in }
+.rail img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.rail svg { position:absolute; right:12px; bottom:12px; background:#17152aaa; color:white; padding:9px; width:34px; height:34px; border-radius:50% }
+.gallery button:focus-visible { outline:3px solid #bf7637; outline-offset:-4px }
+.controls { display:flex; align-items:center; gap:12px; font-size:14px; font-weight:bold; font-variant-numeric:tabular-nums }
+.controls button,.gallery .close { display:grid; place-items:center; border-radius:50%; border:1px solid #241d5844; width:44px; height:44px; font-size:20px }
+.progress { flex:1; height:3px; background:#e8e7ef; margin:0 8px }
+.progress span { display:block; height:100%; background:var(--navy) }
+body:has(.gallery dialog[open]) { overflow:hidden }
+.gallery dialog { position:fixed; margin:0; inset:0; width:100%; height:100%; max-width:none; max-height:none; background:transparent; color:white }
+.gallery dialog::backdrop { background:#090819ed }
+.gallery dialog[open] { display:grid; place-content:center; justify-items:center; padding:64px 0 80px }
+.gallery dialog img { max-height:calc(100dvh - 150px); max-width:96vw; border-radius:6px; touch-action:pan-y pinch-zoom }
+.gallery .close { position:absolute; right:16px; top:10px }
+.gallery dialog .controls { position:absolute; bottom:18px; gap:24px }
+.gallery dialog button { border-color:#ffffff80 }
+@media(hover:hover) {
+  .gallery .controls button:hover,.gallery .close:hover { background:var(--navy); color:white }
+  .rail button:hover img { transform:scale(1.04) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .rail img,.progress span { transition:all .35s ease }
+  .gallery dialog img { animation:reveal .2s ease-out }
+  @keyframes reveal { from { opacity:.45; transform:scale(.985) } }
+}
+@media(max-width:950px) { .rail button { flex-basis:calc(50% - 9px) } }
+@media(max-width:600px) {
+  .rail { gap:12px; margin:18px 0 14px }
+  .rail button { flex-basis:92% }
+  .controls { gap:8px }
+}

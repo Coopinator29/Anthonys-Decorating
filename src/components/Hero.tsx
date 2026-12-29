@@ -4,7 +4,7 @@ import { call, phone } from '../contact'
 export default function Hero() {
   return <section className="hero wrap">
     <div>
-      <p className="label"><FiMapPin/> High Wycombe to Reading</p>
+      <p className="label"><FiMapPin/> Windsor - Oxford - Stokenchurch</p>
       <h1>Local, Reliable Painting &amp; Decorating Services</h1>
       <p className="intro">Hi, I’m Anthony, an independent painter and decorator. I paint walls, ceilings and woodwork, from a single door to a whole room.</p>
       <div className="actions">

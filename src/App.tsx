@@ -1,3 +1,4 @@
+import Gallery from './components/Gallery'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Contact from './components/Contact'
@@ -17,9 +18,10 @@ function App() {
           <div className="wrap services">
             <article><FiLayers/><h2>Walls &amp; ceilings</h2><p>Refresh a room, change the colour or bring a tired ceiling back to white.</p></article>
             <article><FiGrid/><h2>Doors &amp; woodwork</h2><p>Give doors, frames and skirting boards a fresh coat to match the room.</p></article>
-            <article><FiFeather/><h2>Spray painting</h2><p>Ask whether a smooth sprayed finish would suit your doors or trim.</p></article>
+            <article><FiFeather/><h2>Spray painting</h2><p>Commercial spraying and construction spraying are available alongside spray painting for doors and trim.</p></article>
           </div>
         </section>
+        <Gallery />
         <section id="service-area" className="wrap pair">
           <h2>Areas I cover</h2>
           <div>
