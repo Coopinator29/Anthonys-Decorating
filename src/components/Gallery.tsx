@@ -1,5 +1,6 @@
+import PhotoViewer from './PhotoViewer'
 import { useEffect, useRef, useState } from 'react'
-import { FiArrowLeft, FiArrowRight, FiMaximize2, FiPause, FiPlay, FiX } from 'react-icons/fi'
+import { FiArrowLeft, FiArrowRight, FiMaximize2, FiPause, FiPlay } from 'react-icons/fi'
 import './gallery.css'
 
 const photos = [
@@ -41,7 +42,6 @@ const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').ma
 export default function Gallery() {
   const rail = useRef<HTMLDivElement>(null)
   const viewer = useRef<HTMLDialogElement>(null)
-  const touch = useRef(0)
   const [first, setFirst] = useState(0)
   const [selected, select] = useState<number | null>(null)
   const [paused, pause] = useState(() => !!reduced())
@@ -73,10 +73,6 @@ export default function Gallery() {
     return () => clearInterval(timer)
   }, [active, paused, hover, selected, idle])
 
-  function browse(step: number) {
-    select(i => ((i ?? 0) + step + count) % count)
-  }
-
   return <section id="gallery" className="wrap gallery" aria-label="Recent work"
     onPointerDown={() => reset(Date.now())}>
     <h2>Recent work</h2>
@@ -104,26 +100,7 @@ export default function Gallery() {
       <button aria-label="Previous photos" onClick={() => move(-1)}><FiArrowLeft/></button>
       <button aria-label="Next photos" onClick={() => move(1)}><FiArrowRight/></button>
     </div>
-    <dialog ref={viewer} aria-label="Full-size photos" onClose={() => select(null)}
-      onClick={e => { if (e.target === e.currentTarget) viewer.current?.close() }}
-      onKeyDown={e => {
-        if (e.key === 'ArrowRight') browse(1)
-        if (e.key === 'ArrowLeft') browse(-1)
-      }}
-      onTouchStart={e => touch.current = e.touches[0].clientX}
-      onTouchEnd={e => {
-        const dx = e.changedTouches[0].clientX - touch.current
-        if (Math.abs(dx) > 50) browse(dx < 0 ? 1 : -1)
-      }}>
-      <button className="close" aria-label="Close photo" onClick={() => viewer.current?.close()}><FiX/></button>
-      {selected !== null && <>
-        <img key={selected} src={`/gallery/${photos[selected][0]}.jpg`} alt={photos[selected][1]}/>
-        <div className="controls">
-          <button aria-label="Previous photo" onClick={() => browse(-1)}><FiArrowLeft/></button>
-          <span aria-live="polite">{selected+1} / {count}</span>
-          <button aria-label="Next photo" onClick={() => browse(1)}><FiArrowRight/></button>
-        </div>
-      </>}
-    </dialog>
+    <PhotoViewer viewer={viewer} selected={selected} select={select}
+      photos={photos.map(([id,alt]) => [`/gallery/${id}.jpg`,alt])}/>
   </section>
 }

@@ -1,3 +1,5 @@
+import Kitchen from './components/Kitchen'
+import Rooms from './components/Rooms'
 import Gallery from './components/Gallery'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -22,6 +24,8 @@ function App() {
           </div>
         </section>
         <Gallery />
+        <Rooms />
+        <Kitchen />
         <section id="service-area" className="wrap pair">
           <h2>Areas I cover</h2>
           <div>
