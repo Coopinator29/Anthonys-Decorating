@@ -33,8 +33,8 @@ function App() {
         <section id="service-area" className="wrap pair">
           <h2>Areas I cover</h2>
           <div>
-            <p>I work in and around High Wycombe, Reading and the towns in between.</p>
-            <p>In Windsor, Eton or a little further away? <a href="#contact">Send me your postcode</a> and I’ll check whether I can get to you.</p>
+            <p><strong>Windsor - Oxford - Stokenchurch</strong></p>
+            <p>I also cover the surrounding areas. Further afield? <a href="#contact">Send me your postcode</a> and I’ll let you know if I can help.</p>
           </div>
         </section>
         <Contact />
