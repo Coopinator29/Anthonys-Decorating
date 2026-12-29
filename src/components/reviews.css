@@ -1,0 +1,18 @@
+#reviews { background:#f5f5f8 }
+.review-layout { display:grid; grid-template-columns:1fr auto; align-items:end; gap:28px; padding:clamp(36px,5vw,68px) 0 }
+.review-layout h2 { margin-top:10px }
+.review-layout a { grid-area:1/2; font-weight:bold; min-height:44px; gap:6px; font-size:15px }
+.review-layout a svg { font-size:19px }
+.review-cards { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.review-cards figure { background:white; border-radius:16px; padding:clamp(20px,2.2vw,32px); display:flex; flex-direction:column; box-shadow:0 3px 12px #241d5809 }
+.stars { display:flex; gap:4px; color:#dc840e; font-size:17px }
+.review-cards blockquote { font-size:clamp(19px,1.6vw,23px); line-height:1.4; letter-spacing:-.02em; margin:20px 0 28px; text-wrap:pretty }
+.review-cards figcaption { margin-top:auto; border-top:1px solid #e6e5ed; padding-top:16px; color:var(--charcoal); font-size:14px }
+.review-cards strong { color:var(--navy); font-size:16px }
+.review-cards time { float:right; font-size:13px; line-height:24px }
+.review-cards figcaption div { margin-top:4px }
+@media(max-width:950px) {
+  .review-layout,.review-cards { grid-template-columns:1fr; gap:16px }
+  .review-layout a { grid-area:auto; justify-self:center }
+  .review-cards blockquote { margin:12px 0 18px }
+}

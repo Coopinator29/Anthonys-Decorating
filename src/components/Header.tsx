@@ -8,6 +8,7 @@ export default function Header() {
       <nav aria-label="Main">
         <a href="#services">Services</a>
         <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
         <a href="#service-area">Areas covered</a>
         <a href="#contact">Contact</a>
       </nav>
